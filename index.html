@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schmitz Media Creation | Professionelle Webentwicklung</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .navbar {
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--primary) !important;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            color: #374151 !important;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary) !important;
+        }
+        
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #f9fafb 0%, #ffffff 100%);
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: #6b7280;
+            margin-bottom: 2rem;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            border: none;
+            padding: 0.875rem 2rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2);
+        }
+        
+        .btn-outline-primary {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 0.875rem 2rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-outline-primary:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: #6b7280;
+            margin-bottom: 3rem;
+        }
+        
+        .service-card {
+            transition: all 0.3s;
+            border: 1px solid #e5e7eb;
+            height: 100%;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-color: var(--primary);
+        }
+        
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .portfolio-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+        
+        .portfolio-card:hover .portfolio-img {
+            transform: scale(1.05);
+        }
+        
+        .portfolio-card {
+            overflow: hidden;
+            border-radius: 8px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: #6b7280;
+        }
+        
+        footer {
+            background: #1f2937;
+            color: #9ca3af;
+        }
+        
+        footer a {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        footer a:hover {
+            color: white;
+        }
+        
+        /* Alert Styles */
+        .alert {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            z-index: 9999;
+            min-width: 300px;
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .alert {
+                right: 10px;
+                left: 10px;
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="admin-login.html">
+                <i class="bi bi-code-slash"></i> Schmitz Media Creation
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Start</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/über-mich/">Über Mich</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/support/">Support</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/angebote/">Preise</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Kontakt</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <h1 class="hero-title">Professionelle Webentwicklung für dein Business</h1>
+                    <p class="hero-subtitle">Moderne, responsive Websites die beeindrucken und konvertieren. Von der Idee bis zum Launch.</p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="#contact" class="btn btn-primary">Projekt starten</a>
+                        <a href="#portfolio" class="btn btn-outline-primary">Portfolio ansehen</a>
+                    </div>
+                </div>
+                <div class="col-lg-5 d-none d-lg-block">
+                    <div class="text-center">
+                        <i class="bi bi-laptop" style="font-size: 15rem; color: var(--primary); opacity: 0.1;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-5">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Meine Leistungen</h2>
+                <p class="section-subtitle">Individuelle Lösungen für deine digitalen Anforderungen</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card service-card p-4">
+                        <div class="service-icon">
+                            <i class="bi bi-globe"></i>
+                        </div>
+                        <h4 class="mb-3">Website Entwicklung</h4>
+                        <p class="text-muted">Moderne, responsive Websites mit aktuellen Technologien wie HTML5, CSS3, JavaScript, PHP und mehr.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="card service-card p-4">
+                        <div class="service-icon">
+                            <i class="bi bi-phone"></i>
+                        </div>
+                        <h4 class="mb-3">Responsive Design</h4>
+                        <p class="text-muted">Perfekte Darstellung auf allen Geräten - vom Smartphone bis zum Desktop.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="card service-card p-4">
+                        <div class="service-icon">
+                            <i class="bi bi-speedometer2"></i>
+                        </div>
+                        <h4 class="mb-3">Performance Optimierung</h4>
+                        <p class="text-muted">Schnelle Ladezeiten und optimierte Performance für bessere Nutzererfahrung.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="card service-card p-4">
+                        <div class="service-icon">
+                            <i class="bi bi-brush"></i>
+                        </div>
+                        <h4 class="mb-3">UI/UX Design</h4>
+                        <p class="text-muted">Benutzerfreundliche Interfaces mit modernem, ansprechendem Design.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="card service-card p-4">
+                        <div class="service-icon">
+                            <i class="bi bi-tools"></i>
+                        </div>
+                        <h4 class="mb-3">Wartung & Support</h4>
+                        <p class="text-muted">Zuverlässiger Support und regelmäßige Updates für deine Website.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="card service-card p-4">
+                        <div class="service-icon">
+                            <i class="bi bi-search"></i>
+                        </div>
+                        <h4 class="mb-3">SEO Optimierung</h4>
+                        <p class="text-muted">Bessere Sichtbarkeit in Suchmaschinen durch professionelle SEO.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-5 bg-light">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Portfolio</h2>
+                <p class="section-subtitle">Aktuelle Projekte und erfolgreiche Umsetzungen</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <a href="https://die-jugendtrompeter.de" target="_blank" style="text-decoration: none;">
+                        <div class="card portfolio-card border-0 shadow-sm">
+                            <div><img src="https://www.die-jugendtrompeter.de/img/jugendtrompeter-logo.png" style="height: 20vh; width: auto;"></div>
+                            <div class="card-body">
+                                <h5 class="card-title">Vereins Website</h5>
+                                <p class="card-text text-muted">Moderne Vereinswebsite mit CMS-Integration</p>
+                                <span class="badge bg-primary">HTML/CSS</span>
+                                <span class="badge bg-secondary">JavaScript</span>
+                                <span class="badge bg-primary">PHP</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-5">
+        <div class="container py-5">
+            <div class="row text-center g-4">
+                <div class="col-md-3 col-6">
+                    <div class="stat-number">5+</div>
+                    <div class="stat-label">Projekte</div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Zufriedenheit</div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-number">2+</div>
+                    <div class="stat-label">Jahre Erfahrung</div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Support</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5 bg-light">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <h2 class="section-title">Über mich</h2>
+                    <p class="lead mb-4">Hi, ich bin ein leidenschaftlicher Webentwickler und helfe Unternehmen dabei, ihre digitale Präsenz aufzubauen.</p>
+                    <p class="text-muted mb-4">Mit modernen Technologien und einem Auge fürs Detail entwickle ich Websites, die nicht nur gut aussehen, sondern auch perfekt funktionieren. Jedes Projekt wird individuell auf die Bedürfnisse meiner Kunden zugeschnitten.</p>
+                    
+                    <h5 class="mb-3">Technologien & Tools</h5>
+                    <div class="d-flex flex-wrap gap-2 mb-4">
+                        <span class="badge bg-primary p-2">HTML5</span>
+                        <span class="badge bg-primary p-2">CSS3</span>
+                        <span class="badge bg-primary p-2">JavaScript</span>
+                        <span class="badge bg-primary p-2">Bootstrap</span>
+                        <span class="badge bg-primary p-2">PHP</span>
+                        <span class="badge bg-primary p-2">MySQL</span>
+                        <span class="badge bg-primary p-2">Git</span>
+                        <span class="badge bg-primary p-2">WordPress</span>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-lg">
+                        <div class="card-body p-5">
+                            <h4 class="mb-4">Warum mit mir arbeiten?</h4>
+                            <div class="mb-3">
+                                <i class="bi bi-check-circle-fill text-primary me-2"></i>
+                                <strong>Professionelle Umsetzung</strong>
+                                <p class="text-muted ms-4 mb-2">Sauberer Code und moderne Standards</p>
+                            </div>
+                            <div class="mb-3">
+                                <i class="bi bi-check-circle-fill text-primary me-2"></i>
+                                <strong>Transparente Kommunikation</strong>
+                                <p class="text-muted ms-4 mb-2">Regelmäßige Updates zum Projektfortschritt</p>
+                            </div>
+                            <div class="mb-3">
+                                <i class="bi bi-check-circle-fill text-primary me-2"></i>
+                                <strong>Faire Preise</strong>
+                                <p class="text-muted ms-4 mb-2">Qualität zum fairen Preis-Leistungs-Verhältnis</p>
+                            </div>
+                            <div>
+                                <i class="bi bi-check-circle-fill text-primary me-2"></i>
+                                <strong>Langfristige Betreuung</strong>
+                                <p class="text-muted ms-4 mb-0">Auch nach dem Launch für dich da</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Kontakt aufnehmen</h2>
+                <p class="section-subtitle">Lass uns gemeinsam dein Projekt realisieren</p>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-lg">
+                        <div class="card-body p-5">
+                            <form id="contactForm">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Name</label>
+                                        <input type="text" id="name" class="form-control" placeholder="Dein Name" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">E-Mail</label>
+                                        <input type="email" id="email" class="form-control" placeholder="deine@email.de" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Betreff</label>
+                                        <input type="text" id="subject" class="form-control" placeholder="Worum geht es?" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Nachricht</label>
+                                        <textarea id="message" class="form-control" rows="5" placeholder="Erzähl mir von deinem Projekt..." required></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary w-100" id="submitBtn">
+                                            <span id="btnText">Nachricht senden</span>
+                                            <span id="btnSpinner" class="spinner-border spinner-border-sm ms-2 d-none" role="status" aria-hidden="true"></span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                            
+                            <hr class="my-4">
+                            
+                            <div class="row text-center">
+                                <div class="col-md-4 mb-3 mb-md-0">
+                                    <i class="bi bi-envelope-fill text-primary fs-3 mb-2 d-block"></i>
+                                    <small class="text-muted">schmitz.digital.solutions@gmail.com</small>
+                                </div>
+                                <div class="col-md-4 mb-3 mb-md-0">
+                                    <i class="bi bi-telephone-fill text-primary fs-3 mb-2 d-block"></i>
+                                    <small class="text-muted">+49 1525 9295123</small>
+                                </div>
+                                <div class="col-md-4">
+                                    <i class="bi bi-geo-alt-fill text-primary fs-3 mb-2 d-block"></i>
+                                    <small class="text-muted">Deutschland</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5 class="text-white mb-3">
+                        <i class="bi bi-code-slash"></i> Schmitz Media Creation
+                    </h5>
+                    <p class="mb-0">Professionelle Webentwicklung für dein digitales Business. Modern, zuverlässig und individuell.</p>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="text-white mb-3">Navigation</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#home">Start</a></li>
+                        <li class="mb-2"><a href="/über-mich/">Über Mich</a></li>
+                        <li class="mb-2"><a href="/support/">Support</a></li>
+                        <li class="mb-2"><a href="/angebote/">Preise</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="text-white mb-3">Leistungen</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#services">Webentwicklung</a></li>
+                        <li class="mb-2"><a href="#services">Design</a></li>
+                        <li class="mb-2"><a href="#services">SEO</a></li>
+                        <li class="mb-2"><a href="#services">Support</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="text-white mb-3">Rechtliches</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="/impressum/">Impressum</a></li>
+                        <li class="mb-2"><a href="#">Datenschutz</a></li>
+                        <li class="mb-2"><a href="/faq/">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 border-secondary">
+            <div class="text-center">
+                <small>&copy; 2026 Schmitz Media Creation. Alle Rechte vorbehalten.</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Firebase SDK -->
+    <script type="module">
+        // Import Firebase modules
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getDatabase, ref, push, set } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js';
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyAXiuQvv39GbZJJ-D_gl6aLRW0MiRhAT7U",
+            authDomain: "schmitz-media-creation.firebaseapp.com",
+            databaseURL: "https://schmitz-media-creation-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "schmitz-media-creation",
+            storageBucket: "schmitz-media-creation.firebasestorage.app",
+            messagingSenderId: "206874937840",
+            appId: "1:206874937840:web:20287cb0f2d3e941f6f535"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+
+        // Contact Form Handling
+        const contactForm = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+        const btnSpinner = document.getElementById('btnSpinner');
+
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Get form values
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const subject = document.getElementById('subject').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            // Validate
+            if (!name || !email || !subject || !message) {
+                showAlert('Bitte fülle alle Felder aus.', 'warning');
+                return;
+            }
+
+            // Show loading state
+            submitBtn.disabled = true;
+            btnText.textContent = 'Wird gesendet...';
+            btnSpinner.classList.remove('d-none');
+
+            try {
+                // Create new entry in Firebase
+                const contactsRef = ref(database, 'contact-requests');
+                const newContactRef = push(contactsRef);
+                
+                await set(newContactRef, {
+                    name: name,
+                    email: email,
+                    subject: subject,
+                    message: message,
+                    timestamp: new Date().toISOString(),
+                    status: 'neu',
+                    read: false
+                });
+
+                // Show success message
+                showAlert('Nachricht erfolgreich gesendet! Ich melde mich bald bei dir.', 'success');
+                
+                // Reset form
+                contactForm.reset();
+
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert('Ein Fehler ist aufgetreten. Bitte versuche es später erneut oder schreibe direkt eine E-Mail.', 'danger');
+            } finally {
+                // Reset button state
+                submitBtn.disabled = false;
+                btnText.textContent = 'Nachricht senden';
+                btnSpinner.classList.add('d-none');
+            }
+        });
+
+        // Show alert function
+        function showAlert(message, type) {
+            // Remove existing alerts
+            const existingAlerts = document.querySelectorAll('.alert');
+            existingAlerts.forEach(alert => alert.remove());
+
+            // Create new alert
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type} alert-dismissible fade show`;
+            alertDiv.innerHTML = `
+                <strong>${type === 'success' ? 'Erfolg!' : type === 'warning' ? 'Achtung!' : 'Fehler!'}</strong> ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            document.body.appendChild(alertDiv);
+
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                alertDiv.remove();
+            }, 5000);
+        }
+    </script>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    if (navbarCollapse.classList.contains('show')) {
+                        bootstrap.Collapse.getInstance(navbarCollapse).hide();
+                    }
+                }
+            });
+        });
+
+        // Add shadow to navbar on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            } else {
+                navbar.style.boxShadow = '0 2px 4px rgba(0,0,0,0.05)';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support & Betreuung | Schmitz Media Creation</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .navbar {
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--primary) !important;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            color: #374151 !important;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary) !important;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+            padding: 120px 0 80px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.15), transparent);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1), transparent);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .hero-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .support-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.4s;
+            border: 2px solid transparent;
+            height: 100%;
+        }
+        
+        .support-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            border-color: var(--primary);
+        }
+        
+        .support-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), #0ea5e9);
+            color: white;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+            position: relative;
+        }
+        
+        .support-icon::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 22px;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--primary), #0ea5e9);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .support-card:hover .support-icon::before {
+            opacity: 1;
+        }
+        
+        .schedule-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin-bottom: 1.5rem;
+        }
+        
+        .schedule-time {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1.25rem;
+        }
+        
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        
+        .status-available {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+        
+        .status-limited {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+        
+        .status-unavailable {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+        
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background: currentColor;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-list li {
+            padding: 1rem 0;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: start;
+        }
+        
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-list i {
+            color: var(--success);
+            font-size: 1.25rem;
+            margin-right: 1rem;
+            margin-top: 0.25rem;
+        }
+        
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        
+        .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), #0ea5e9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stat-label {
+            color: #6b7280;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.5rem;
+        }
+        
+        .guarantee-badge {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+        
+        .guarantee-badge i {
+            font-size: 2rem;
+            margin-right: 1rem;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            border: none;
+            padding: 0.875rem 2rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2);
+        }
+        
+        footer {
+            background: #1f2937;
+            color: #9ca3af;
+        }
+        
+        footer a {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        footer a:hover {
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-code-slash"></i> Schmitz Media Creation
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Start</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/über-mich/">Über Mich</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/support/">Support</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/angebote/">Preise</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/index.html#contact">Kontakt</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row justify-content-center text-center">
+                <div class="col-lg-8">
+                    <h1 class="hero-title mb-4">Rundum-Support für deine Website</h1>
+                    <p class="hero-subtitle lead mb-4">Kostenloser Support und tägliche Updates – damit deine Website immer auf dem neuesten Stand bleibt.</p>
+                    <div class="guarantee-badge">
+                        <i class="bi bi-shield-check"></i>
+                        <span>100% Kostenlos für alle Kunden</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Erreichbarkeit</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">&lt;30 Min</div>
+                    <div class="stat-label">Ø Reaktionszeit</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Kostenlos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">Täglich</div>
+                    <div class="stat-label">Updates</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Schedule -->
+    <section class="py-5 bg-light">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Support-Zeiten</h2>
+                <p class="text-muted">Kostenloser, persönlicher Support zu folgenden Zeiten</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="schedule-card">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <h4 class="mb-0">
+                                <i class="bi bi-calendar-week text-primary me-2"></i>
+                                Montag - Freitag
+                            </h4>
+                            <span class="status-badge status-available">
+                                <span class="pulse-dot"></span>
+                                Verfügbar
+                            </span>
+                        </div>
+                        <div class="schedule-time mb-2">16:00 - 22:00 Uhr</div>
+                        <p class="text-muted mb-0">Voller Support für alle Anfragen, Updates und technische Probleme</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="schedule-card">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <h4 class="mb-0">
+                                <i class="bi bi-calendar-check text-primary me-2"></i>
+                                Samstag & Sonntag
+                            </h4>
+                            <span class="status-badge status-available">
+                                <span class="pulse-dot"></span>
+                                Verfügbar
+                            </span>
+                        </div>
+                        <div class="schedule-time mb-2">13:00 - 00:00 Uhr</div>
+                        <p class="text-muted mb-0">Erweiterte Wochenend-Betreuung für maximale Flexibilität</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="schedule-card">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <h4 class="mb-0">
+                                <i class="bi bi-calendar-x text-primary me-2"></i>
+                                Feiertage
+                            </h4>
+                            <span class="status-badge status-unavailable">
+                                Geschlossen
+                            </span>
+                        </div>
+                        <div class="schedule-time mb-2">Nicht verfügbar</div>
+                        <p class="text-muted mb-0">An gesetzlichen Feiertagen pausiert der Support – dringende Fälle per E-Mail</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="alert alert-info mt-4" role="alert">
+                <i class="bi bi-info-circle me-2"></i>
+                <strong>Außerhalb der Support-Zeiten:</strong> Du kannst jederzeit eine E-Mail senden. Ich antworte zum nächstmöglichen Zeitpunkt während der Support-Zeiten.
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Features -->
+    <section class="py-5">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Was ist alles inklusive?</h2>
+                <p class="text-muted">Umfassender Support ohne versteckte Kosten</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="support-card text-center">
+                        <div class="support-icon">
+                            <i class="bi bi-shield-lock"></i>
+                        </div>
+                        <h4 class="mb-3">Tägliche Sicherheitspatches</h4>
+                        <p class="text-muted">Deine Website wird fast täglich auf Sicherheitslücken überprüft und erhält wichtige Sicherheitsupdates.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="support-card text-center">
+                        <div class="support-icon">
+                            <i class="bi bi-lightning-charge"></i>
+                        </div>
+                        <h4 class="mb-3">Kontinuierliche Updates</h4>
+                        <p class="text-muted">Regelmäßige Feature-Updates und Verbesserungen halten deine Website auf dem neuesten Stand.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="support-card text-center">
+                        <div class="support-icon">
+                            <i class="bi bi-bug"></i>
+                        </div>
+                        <h4 class="mb-3">Bugfixes & Fehlerbehebung</h4>
+                        <p class="text-muted">Schnelle Behebung von technischen Problemen und Fehlern – ohne zusätzliche Kosten.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="support-card text-center">
+                        <div class="support-icon">
+                            <i class="bi bi-chat-dots"></i>
+                        </div>
+                        <h4 class="mb-3">Persönlicher Kontakt</h4>
+                        <p class="text-muted">Direkter Kontakt per E-Mail oder Telefon während der Support-Zeiten.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="support-card text-center">
+                        <div class="support-icon">
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </div>
+                        <h4 class="mb-3">Performance-Monitoring</h4>
+                        <p class="text-muted">Überwachung der Website-Performance und Optimierung bei Bedarf.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="support-card text-center">
+                        <div class="support-icon">
+                            <i class="bi bi-stars"></i>
+                        </div>
+                        <h4 class="mb-3">Feature-Beratung</h4>
+                        <p class="text-muted">Prüfung neuer Features und Funktionen, die für deine Website sinnvoll sein könnten.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Included Services -->
+    <section class="py-5 bg-light">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <h2 class="section-title mb-4">Alles inklusive – keine versteckten Kosten</h2>
+                    <p class="lead text-muted mb-4">Dein Erfolg ist mein Erfolg. Deshalb ist umfassender Support bei jedem Projekt selbstverständlich dabei.</p>
+                    
+                    <ul class="feature-list">
+                        <li>
+                            <i class="bi bi-check-circle-fill"></i>
+                            <div>
+                                <strong>Sicherheitsupdates</strong>
+                                <p class="text-muted mb-0">Fast täglich werden Sicherheitslücken geprüft und geschlossen</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="bi bi-check-circle-fill"></i>
+                            <div>
+                                <strong>Feature-Entwicklung</strong>
+                                <p class="text-muted mb-0">Regelmäßige Prüfung, welche neuen Features eingebaut werden können</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="bi bi-check-circle-fill"></i>
+                            <div>
+                                <strong>Technischer Support</strong>
+                                <p class="text-muted mb-0">Hilfe bei allen technischen Fragen und Problemen</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="bi bi-check-circle-fill"></i>
+                            <div>
+                                <strong>Content-Updates</strong>
+                                <p class="text-muted mb-0">Unterstützung bei Änderungen von Texten, Bildern und Inhalten</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="bi bi-check-circle-fill"></i>
+                            <div>
+                                <strong>Backup & Sicherheit</strong>
+                                <p class="text-muted mb-0">Regelmäßige Backups deiner Website-Daten</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-lg">
+                        <div class="card-body p-5">
+                            <div class="text-center mb-4">
+                                <div class="display-1 text-primary mb-3">
+                                    <i class="bi bi-headset"></i>
+                                </div>
+                                <h3 class="mb-3">Brauchst du Hilfe?</h3>
+                                <p class="text-muted">Kontaktiere mich während der Support-Zeiten</p>
+                            </div>
+                            
+                            <div class="d-grid gap-3">
+                                <a href="mailto:schmitz.digital.solutions@gmail.com" class="btn btn-primary btn-lg">
+                                    <i class="bi bi-envelope me-2"></i>
+                                    E-Mail schreiben
+                                </a>
+                                <a href="tel:+4915259295123" class="btn btn-outline-primary btn-lg">
+                                    <i class="bi bi-telephone me-2"></i>
+                                    Anrufen: +49 1525 9295123
+                                </a>
+                            </div>
+                            
+                            <hr class="my-4">
+                            
+                            <div class="text-center">
+                                <small class="text-muted">
+                                    <i class="bi bi-clock me-1"></i>
+                                    Durchschnittliche Reaktionszeit: &lt;30 Min
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-5">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Häufige Fragen zum Support</h2>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion" id="supportFAQ">
+                        <div class="accordion-item mb-3 border-0 shadow-sm">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    Ist der Support wirklich komplett kostenlos?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#supportFAQ">
+                                <div class="accordion-body">
+                                    Ja, absolut! Der komplette Support ist bei jedem Projekt inklusive. Egal ob Sicherheitsupdates, Bugfixes oder technische Fragen – alles ist kostenfrei.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item mb-3 border-0 shadow-sm">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    Wie schnell bekomme ich eine Antwort?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#supportFAQ">
+                                <div class="accordion-body">
+                                    Während der Support-Zeiten antworte ich in der Regel innerhalb von 30 Min. Bei dringenden Problemen oft noch schneller.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item mb-3 border-0 shadow-sm">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    Was passiert außerhalb der Support-Zeiten?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#supportFAQ">
+                                <div class="accordion-body">
+                                    Du kannst jederzeit eine E-Mail schreiben. Ich bearbeite diese dann zum nächstmöglichen Zeitpunkt während der Support-Zeiten.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item mb-3 border-0 shadow-sm">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    Welche Arten von Updates gibt es?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#supportFAQ">
+                                <div class="accordion-body">
+                                    Es gibt Sicherheitsupdates (fast täglich), Feature-Updates (bei neuen Möglichkeiten), Performance-Optimierungen und Bugfixes nach Bedarf.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item border-0 shadow-sm">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                    Kann ich auch größere Änderungen anfragen?
+                                </button>
+                            </h2>
+                            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#supportFAQ">
+                                <div class="accordion-body">
+                                    Kleinere Änderungen und Optimierungen sind kostenlos. Bei größeren Umbauten oder neuen Funktionen erstelle ich dir gerne ein faires Angebot.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5 class="text-white mb-3">
+                        <i class="bi bi-code-slash"></i> Schmitz Media Creation
+                    </h5>
+                    <p class="mb-0">Professionelle Webentwicklung für dein digitales Business. Modern, zuverlässig und individuell.</p>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="text-white mb-3">Navigation</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html">Start</a></li>
+                        <li class="mb-2"><a href="/über-mich/">Über Mich</a></li>
+                        <li class="mb-2"><a href="/support/">Support</a></li>
+                        <li class="mb-2"><a href="/angebote/">Preise</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="text-white mb-3">Leistungen</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html#services">Webentwicklung</a></li>
+                        <li class="mb-2"><a href="index.html#services">Design</a></li>
+                        <li class="mb-2"><a href="index.html#services">SEO</a></li>
+                        <li class="mb-2"><a href="/support/">Support</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="text-white mb-3">Rechtliches</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">Impressum</a></li>
+                        <li class="mb-2"><a href="#">Datenschutz</a></li>
+                        <li class="mb-2"><a href="/faq/">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 border-secondary">
+            <div class="text-center">
+                <small>&copy; 2026 Schmitz Media Creation. Alle Rechte vorbehalten.</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

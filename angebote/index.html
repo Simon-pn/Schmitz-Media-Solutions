@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preise | Schmitz Media Creation</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+             --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #3d84ff;
+            --success: #10b981;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .navbar {
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--primary) !important;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            color: #374151 !important;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary) !important;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #6366f1 0%, #3d84ff 100%);
+            padding: 120px 0 80px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before,
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+        
+        .hero-section::before {
+            width: 400px;
+            height: 400px;
+            top: -100px;
+            right: -100px;
+        }
+        
+        .hero-section::after {
+            width: 300px;
+            height: 300px;
+            bottom: -50px;
+            left: -50px;
+        }
+        
+        .hero-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .pricing-card {
+            background: white;
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            border-color: var(--primary);
+        }
+        
+        .pricing-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .pricing-card.featured {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            transform: scale(1.05);
+            border-color: var(--secondary);
+        }
+        
+        .pricing-card.featured:hover {
+            transform: scale(1.08) translateY(-15px);
+        }
+        
+        .pricing-card.featured .card-title,
+        .pricing-card.featured .price,
+        .pricing-card.featured .feature-list li {
+            color: white;
+        }
+        
+        .pricing-card.featured .feature-list i {
+            color: rgba(255,255,255,0.9);
+        }
+        
+        .pricing-badge {
+            display: inline-block;
+            background: var(--success);
+            color: white;
+            padding: 0.5rem 1.25rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .pricing-card.featured .pricing-badge {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .card-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .price {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+        
+        .price-period {
+            color: #6b7280;
+            font-size: 1rem;
+            font-weight: 400;
+        }
+        
+        .pricing-card.featured .price-period {
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 2rem 0;
+        }
+        
+        .feature-list li {
+            padding: 0.75rem 0;
+            color: #374151;
+            display: flex;
+            align-items: start;
+        }
+        
+        .feature-list i {
+            color: var(--success);
+            margin-right: 0.75rem;
+            font-size: 1.25rem;
+            margin-top: 0.125rem;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            border: none;
+            padding: 1rem 2.5rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            border-radius: 12px;
+            width: 100%;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+        }
+        
+        .pricing-card.featured .btn-primary {
+            background: white;
+            color: var(--primary);
+        }
+        
+        .pricing-card.featured .btn-primary:hover {
+            background: rgba(255,255,255,0.9);
+        }
+        
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .comparison-table {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .comparison-table th {
+            background: var(--primary);
+            color: white;
+            padding: 1.5rem 1rem;
+            font-weight: 600;
+            border: none;
+        }
+        
+        .comparison-table td {
+            padding: 1.25rem 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .comparison-table .check {
+            color: var(--success);
+            font-size: 1.5rem;
+        }
+        
+        .comparison-table .cross {
+            color: #ef4444;
+            font-size: 1.25rem;
+        }
+        
+        .info-card {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border: 2px solid #0ea5e9;
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .info-card h4 {
+            color: var(--primary);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        footer {
+            background: #1f2937;
+            color: #9ca3af;
+        }
+        
+        footer a {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        footer a:hover {
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .pricing-card.featured {
+                transform: scale(1);
+                margin: 2rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-code-slash"></i> Schmitz Media Creation
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Start</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/über-mich/">Über Mich</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/support/">Support</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/angebote/">Preise</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/index.html#contact">Kontakt</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row justify-content-center text-center">
+                <div class="col-lg-8">
+                    <h1 class="hero-title mb-4">Transparente Preise, faire Konditionen</h1>
+                    <p class="hero-subtitle lead">Professionelle Webentwicklung ohne versteckte Kosten. Kostenloser Support inklusive.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Cards -->
+    <section class="py-5 my-5">
+        <div class="container">
+            <div class="row g-4 justify-content-center">
+                <!-- Basic Package -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="pricing-card">
+                        <span class="pricing-badge">Starter</span>
+                        <h3 class="card-title">Landing Page</h3>
+                        <div class="price">
+                            ab 249€
+                        </div>
+                        <p class="price-period">einmalig</p>
+                        
+                        <ul class="feature-list">
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                <span>1 Seite, professionelles Design</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                <span>Responsive für alle Geräte</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                <span>Kontaktformular</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                <span>SEO-Grundoptimierung</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                <span>Kostenloser Support</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                <span>Tägliche Sicherheitsupdates</span>
+                            </li>
+                        </ul>
+                        
+                        <a href="/index.html#contact" class="btn btn-primary">Jetzt anfragen</a>
+                    </div>
+                </div>
+                
+                <!-- Professional Package -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="pricing-card featured">
+                        <span class="pricing-badge">Beliebt</span>
+                        <h3 class="card-title">Business Website</h3>
+                        <div class="price">
+                            ab 1111€
+                        </div>
+                        <p class="price-period">einmalig</p>
+                        
+                        <ul class="feature-list">
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                <span>Bis zu 15 Seiten</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                <span>Individuelles Design</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                <span>Content Management System</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                <span>Kontaktformular & Integration</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                <span>Erweiterte SEO-Optimierung</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                <span>Kostenloser Support</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                <span>Tägliche Updates & Features</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                <span>Performance-Optimierung</span>
+                            </li>
+                        </ul>
+                        
+                        <a href="/index.html#contact" class="btn btn-primary">Jetzt anfragen</a>
+                    </div>
+                </div>
+                
+                <!-- Premium Package -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="pricing-card">
+                        <span class="pricing-badge" style="background: var(--secondary);">Premium</span>
+                        <h3 class="card-title">E-Commerce / Custom</h3>
+                        <div class="price">
+                            auf Anfrage
+                        </div>
+                        <p class="price-period">individuell</p>
+                        
+                        <ul class="feature-list">
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                <span>Unbegrenzte Seiten</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                <span>Komplett individuell</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                <span>E-Commerce Integration</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                <span>Erweiterte Funktionen</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                <span>API-Integrationen</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                <span>Premium Support</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                <span>Priorität bei Updates</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                <span>Persönliche Beratung</span>
+                            </li>
+                        </ul>
+                        
+                        <a href="/index.html#contact" class="btn btn-primary">Beratung anfragen</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Info Card -->
+            <div class="row justify-content-center mt-5">
+                <div class="col-lg-10">
+                    <div class="info-card">
+                        <h4>
+                            <i class="bi bi-info-circle me-2"></i>
+                            Wichtig zu wissen
+                        </h4>
+                        <div class="row">
+                            <div class="col-md-6 mb-3 mb-md-0">
+                                <p class="mb-2"><strong>Kostenloser Support inklusive:</strong></p>
+                                <ul class="mb-0">
+                                    <li>Mo-Fr: 16:00 - 22:00 Uhr</li>
+                                    <li>Sa-So: 13:00 - 00:00 Uhr</li>
+                                    <li>Fast tägliche Sicherheitsupdates</li>
+                                    <li>Regelmäßige Feature-Checks</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="mb-2"><strong>Flexible Zahlungsoptionen:</strong></p>
+                                <ul class="mb-0">
+                                    <li>50% Anzahlung bei Projektstart</li>
+                                    <li>50% bei Fertigstellung</li>
+                                    <li>Ratenzahlung auf Anfrage möglich</li>
+                                    <li>Keine monatlichen Gebühren</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="py-5 bg-light">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Detaillierter Leistungsvergleich</h2>
+                <p class="text-muted">Alle Pakete im Überblick</p>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="comparison-table table">
+                    <thead>
+                        <tr>
+                            <th style="width: 40%;">Leistung</th>
+                            <th class="text-center">Starter</th>
+                            <th class="text-center" style="background: var(--secondary);">Business</th>
+                            <th class="text-center">Premium</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Anzahl Seiten</strong></td>
+                            <td class="text-center">1 Seite</td>
+                            <td class="text-center">Bis zu 15</td>
+                            <td class="text-center">Unbegrenzt</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Responsive Design</strong></td>
+                            <td class="text-center"><i class="bi bi-check-circle-fill check"></i></td>
+                            <td class="text-center"><i class="bi bi-check-circle-fill check"></i></td>
+                            <td class="text-center"><i class="bi bi-check-circle-fill check"></i></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Content Management System</strong></td>
+                            <td class="text-center"><i class="bi bi-x-circle-fill cross"></i></td>
+                            <td class="text-center"><i class="bi bi-check-circle-fill check"></i></td>
+                            <td class="text-center"><i class="bi bi-check-circle-fill check"></i></td>
+                        </tr>
+                        <tr>
+                            <td><strong>SEO-Optimierung</strong></td>
+                            <td class="text-center">Basis</td>
+                            <td class="text-center">Erweitert</td>
+                            <td class="text-center">Premium</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Kostenloser Support</strong></td>
+                            <td class="text-center"><i class="bi bi-check-circle-fill check"></i></td>
+                            <td class="text-center"><i class="bi bi-check-circle-fill check"></i></td>
+                            <td class="text-center"><i class="bi bi-check-circle-fill check"></i></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sicherheitsupdates</strong></td>
+                            <td class="text-center">Täglich</td>
+                            <td class="text-center">Täglich</td>
+                            <td class="text-center">Täglich + Priorität</td>
+                        </tr>
+                        <tr>
+                            <td><strong>E-Commerce Funktionen</strong></td>
+                            <td class="text-center"><i class="bi bi-x-circle-fill cross"></i></td>
+                            <td class="text-center"><i class="bi bi-x-circle-fill cross"></i></td>
+                            <td class="text-center"><i class="bi bi-check-circle-fill check"></i></td>
+                        </tr>
+                        <tr>
+                            <td><strong>API-Integrationen</strong></td>
+                            <td class="text-center"><i class="bi bi-x-circle-fill cross"></i></td>
+                            <td class="text-center">Begrenzt</td>
+                            <td class="text-center"><i class="bi bi-check-circle-fill check"></i></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Projektdauer</strong></td>
+                            <td class="text-center">1-2 Wochen</td>
+                            <td class="text-center">2-4 Wochen</td>
+                            <td class="text-center">Nach Absprache</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Additional Services -->
+    <section class="py-5 my-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Zusätzliche Leistungen</h2>
+                <p class="text-muted">Optional buchbare Services</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="display-6 text-primary mb-3">
+                                <i class="bi bi-camera"></i>
+                            </div>
+                            <h5 class="mb-3">Professionelle Fotos</h5>
+                            <p class="text-muted mb-3">Hochwertige Bilder für deine Website</p>
+                            <p class="fw-bold mb-0">ab 80€</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="display-6 text-primary mb-3">
+                                <i class="bi bi-pencil-square"></i>
+                            </div>
+                            <h5 class="mb-3">Content-Erstellung</h5>
+                            <p class="text-muted mb-3">Professionelle Texte & Inhalte</p>
+                            <p class="fw-bold mb-0">ab 50€</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="display-6 text-primary mb-3">
+                                <i class="bi bi-graph-up"></i>
+                            </div>
+                            <h5 class="mb-3">SEO-Beratung</h5>
+                            <p class="text-muted mb-3">Individuelle SEO-Strategie</p>
+                            <p class="fw-bold mb-0">ab 300€</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="display-6 text-primary mb-3">
+                                <i class="bi bi-envelope-at"></i>
+                            </div>
+                            <h5 class="mb-3">E-Mail Marketing</h5>
+                            <p class="text-muted mb-3">Newsletter & Kampagnen</p>
+                            <p class="fw-bold mb-0">ab 150€</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-5 bg-light">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h2 class="section-title mb-4">Bereit für dein Projekt?</h2>
+                    <p class="lead text-muted mb-5">Lass uns gemeinsam die perfekte Lösung für deine Anforderungen finden. Ich berate dich gerne kostenlos und unverbindlich.</p>
+                    <a href="/index.html#contact" class="btn btn-primary btn-lg px-5">Jetzt Beratung anfragen</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5 class="text-white mb-3">
+                        <i class="bi bi-code-slash"></i> Schmitz Media Creation
+                    </h5>
+                    <p class="mb-0">Professionelle Webentwicklung für dein digitales Business. Modern, zuverlässig und individuell.</p>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="text-white mb-3">Navigation</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html">Start</a></li>
+                        <li class="mb-2"><a href="/über-mich/">Über Mich</a></li>
+                        <li class="mb-2"><a href="/support/">Support</a></li>
+                        <li class="mb-2"><a href="/angebote/">Preise</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="text-white mb-3">Leistungen</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html#services">Webentwicklung</a></li>
+                        <li class="mb-2"><a href="index.html#services">Design</a></li>
+                        <li class="mb-2"><a href="index.html#services">SEO</a></li>
+                        <li class="mb-2"><a href="/support/">Support</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="text-white mb-3">Rechtliches</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">Impressum</a></li>
+                        <li class="mb-2"><a href="#">Datenschutz</a></li>
+                        <li class="mb-2"><a href="/faq/">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 border-secondary">
+            <div class="text-center">
+                <small>&copy; 2026 Schmitz Media Creation. Alle Rechte vorbehalten.</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

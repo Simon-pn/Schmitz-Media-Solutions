@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Schmitz Media Creation</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --sidebar-width: 260px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f3f4f6;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: var(--sidebar-width);
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            padding: 2rem 0;
+            z-index: 1000;
+            transition: transform 0.3s;
+        }
+        
+        .sidebar-header {
+            padding: 0 1.5rem 2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .sidebar-brand {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .sidebar-brand i {
+            margin-right: 0.75rem;
+            font-size: 1.5rem;
+        }
+        
+        .sidebar-menu {
+            padding: 1.5rem 0;
+        }
+        
+        .sidebar-menu-item {
+            padding: 0.875rem 1.5rem;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .sidebar-menu-item:hover,
+        .sidebar-menu-item.active {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+        
+        .sidebar-menu-item i {
+            margin-right: 1rem;
+            font-size: 1.25rem;
+        }
+        
+        .sidebar-footer {
+            position: absolute;
+            bottom: 2rem;
+            left: 0;
+            right: 0;
+            padding: 0 1.5rem;
+        }
+        
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+        }
+        
+        /* Topbar */
+        .topbar {
+            background: white;
+            padding: 1.25rem 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .topbar-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f2937;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        
+        /* Content Area */
+        .content-area {
+            padding: 2rem;
+        }
+        
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-icon.blue { background: rgba(37, 99, 235, 0.1); color: var(--primary); }
+        .stat-icon.green { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+        .stat-icon.orange { background: rgba(245, 158, 11, 0.1); color: #f59e0b; }
+        .stat-icon.red { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1f2937;
+        }
+        
+        .stat-label {
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+        
+        /* Requests Table */
+        .requests-section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        
+        .section-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1f2937;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid #e5e7eb;
+            background: white;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        .requests-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .requests-table th {
+            background: #f9fafb;
+            padding: 1rem 1.5rem;
+            text-align: left;
+            font-weight: 600;
+            color: #6b7280;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .requests-table td {
+            padding: 1.25rem 1.5rem;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .requests-table tbody tr {
+            transition: background 0.2s;
+            cursor: pointer;
+        }
+        
+        .requests-table tbody tr:hover {
+            background: #f9fafb;
+        }
+        
+        .requests-table tbody tr.unread {
+            background: #eff6ff;
+        }
+        
+        .badge {
+            padding: 0.375rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .badge.badge-new {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .badge.badge-read {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .btn-icon {
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 0 0.25rem;
+        }
+        
+        .btn-icon.btn-view {
+            background: #dbeafe;
+            color: var(--primary);
+        }
+        
+        .btn-icon.btn-delete {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+        
+        .btn-icon:hover {
+            transform: scale(1.1);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #6b7280;
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+        
+        /* Modal */
+        .modal-content {
+            border-radius: 16px;
+            border: none;
+        }
+        
+        .modal-header {
+            border-bottom: 1px solid #e5e7eb;
+            padding: 1.5rem 2rem;
+        }
+        
+        .modal-body {
+            padding: 2rem;
+        }
+        
+        .detail-row {
+            margin-bottom: 1.5rem;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            color: #6b7280;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .detail-value {
+            color: #1f2937;
+            font-size: 1rem;
+        }
+        
+        .message-box {
+            background: #f9fafb;
+            padding: 1.25rem;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            white-space: pre-wrap;
+            line-height: 1.6;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.show {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .topbar {
+                padding: 1rem;
+            }
+            
+            .content-area {
+                padding: 1rem;
+            }
+            
+            .filter-buttons {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="#" class="sidebar-brand">
+                <i class="bi bi-code-slash"></i>
+                Admin Panel
+            </a>
+        </div>
+        
+        <nav class="sidebar-menu">
+            <a href="#" class="sidebar-menu-item active">
+                <i class="bi bi-envelope"></i>
+                Kontaktanfragen
+            </a>
+            <a href="index.html" class="sidebar-menu-item">
+                <i class="bi bi-globe"></i>
+                Website besuchen
+            </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <a href="#" class="sidebar-menu-item" id="logoutBtn">
+                <i class="bi bi-box-arrow-right"></i>
+                Abmelden
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Topbar -->
+        <div class="topbar">
+            <h1 class="topbar-title">Dashboard</h1>
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">A</div>
+                <span id="userEmail">admin@example.com</span>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="bi bi-envelope"></i>
+                    </div>
+                    <div class="stat-value" id="totalRequests">0</div>
+                    <div class="stat-label">Gesamt Anfragen</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="bi bi-envelope-exclamation"></i>
+                    </div>
+                    <div class="stat-value" id="unreadRequests">0</div>
+                    <div class="stat-label">Ungelesene Anfragen</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="bi bi-envelope-check"></i>
+                    </div>
+                    <div class="stat-value" id="readRequests">0</div>
+                    <div class="stat-label">Gelesene Anfragen</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon red">
+                        <i class="bi bi-calendar-event"></i>
+                    </div>
+                    <div class="stat-value" id="todayRequests">0</div>
+                    <div class="stat-label">Heute</div>
+                </div>
+            </div>
+
+            <!-- Requests Table -->
+            <div class="requests-section">
+                <div class="section-header">
+                    <h2 class="section-title">Kontaktanfragen</h2>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">Alle</button>
+                        <button class="filter-btn" data-filter="unread">Ungelesen</button>
+                        <button class="filter-btn" data-filter="read">Gelesen</button>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table class="requests-table">
+                        <thead>
+                            <tr>
+                                <th>Status</th>
+                                <th>Name</th>
+                                <th>E-Mail</th>
+                                <th>Betreff</th>
+                                <th>Datum</th>
+                                <th>Aktionen</th>
+                            </tr>
+                        </thead>
+                        <tbody id="requestsTableBody">
+                            <!-- Requests will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Request Detail Modal -->
+    <div class="modal fade" id="requestModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Anfrage Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="detail-row">
+                        <div class="detail-label">Name</div>
+                        <div class="detail-value" id="modalName"></div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">E-Mail</div>
+                        <div class="detail-value">
+                            <a href="#" id="modalEmail"></a>
+                        </div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Betreff</div>
+                        <div class="detail-value" id="modalSubject"></div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Datum</div>
+                        <div class="detail-value" id="modalDate"></div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Nachricht</div>
+                        <div class="message-box" id="modalMessage"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Schließen</button>
+                    <button type="button" class="btn btn-danger" id="modalDeleteBtn">
+                        <i class="bi bi-trash me-2"></i>Löschen
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Firebase -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+        import { getDatabase, ref, onValue, remove, update } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js';
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyB5FomXR89Y6-Geny0-Mnf_odMGeenOu_A",
+            authDomain: "schmitz-digital-solutions.firebaseapp.com",
+            databaseURL: "https://schmitz-digital-solutions-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "schmitz-digital-solutions",
+            storageBucket: "schmitz-digital-solutions.firebasestorage.app",
+            messagingSenderId: "71806045018",
+            appId: "1:71806045018:web:2690b50d4b578af0ee0163"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const database = getDatabase(app);
+
+        let allRequests = [];
+        let currentFilter = 'all';
+        let currentRequestId = null;
+
+        // Check authentication
+        onAuthStateChanged(auth, (user) => {
+            if (!user) {
+                window.location.href = 'admin-login.html';
+            } else {
+                document.getElementById('userEmail').textContent = user.email;
+                document.getElementById('userAvatar').textContent = user.email.charAt(0).toUpperCase();
+                loadRequests();
+            }
+        });
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', async (e) => {
+            e.preventDefault();
+            try {
+                await signOut(auth);
+            } catch (error) {
+                console.error('Logout error:', error);
+            }
+        });
+
+        // Load requests from Firebase
+        function loadRequests() {
+            const requestsRef = ref(database, 'contact-requests');
+            
+            onValue(requestsRef, (snapshot) => {
+                allRequests = [];
+                
+                if (snapshot.exists()) {
+                    snapshot.forEach((childSnapshot) => {
+                        allRequests.push({
+                            id: childSnapshot.key,
+                            ...childSnapshot.val()
+                        });
+                    });
+                    
+                    // Sort by timestamp (newest first)
+                    allRequests.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+                }
+                
+                updateStats();
+                displayRequests();
+            });
+        }
+
+        // Update statistics
+        function updateStats() {
+            const total = allRequests.length;
+            const unread = allRequests.filter(r => !r.read).length;
+            const read = allRequests.filter(r => r.read).length;
+            
+            const today = new Date().toDateString();
+            const todayCount = allRequests.filter(r => 
+                new Date(r.timestamp).toDateString() === today
+            ).length;
+            
+            document.getElementById('totalRequests').textContent = total;
+            document.getElementById('unreadRequests').textContent = unread;
+            document.getElementById('readRequests').textContent = read;
+            document.getElementById('todayRequests').textContent = todayCount;
+        }
+
+        // Display requests in table
+        function displayRequests() {
+            const tbody = document.getElementById('requestsTableBody');
+            
+            let filteredRequests = allRequests;
+            if (currentFilter === 'unread') {
+                filteredRequests = allRequests.filter(r => !r.read);
+            } else if (currentFilter === 'read') {
+                filteredRequests = allRequests.filter(r => r.read);
+            }
+            
+            if (filteredRequests.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6">
+                            <div class="empty-state">
+                                <i class="bi bi-inbox"></i>
+                                <p>Keine Anfragen gefunden</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            tbody.innerHTML = filteredRequests.map(request => `
+                <tr class="${!request.read ? 'unread' : ''}" data-id="${request.id}">
+                    <td>
+                        <span class="badge ${!request.read ? 'badge-new' : 'badge-read'}">
+                            ${!request.read ? 'Neu' : 'Gelesen'}
+                        </span>
+                    </td>
+                    <td><strong>${escapeHtml(request.name)}</strong></td>
+                    <td>${escapeHtml(request.email)}</td>
+                    <td>${escapeHtml(request.subject)}</td>
+                    <td>${formatDate(request.timestamp)}</td>
+                    <td>
+                        <button class="btn-icon btn-view" onclick="window.viewRequest('${request.id}')" title="Ansehen">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                        <button class="btn-icon btn-delete" onclick="window.deleteRequest('${request.id}')" title="Löschen">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Filter buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                displayRequests();
+            });
+        });
+
+        // View request
+        window.viewRequest = async (requestId) => {
+            const request = allRequests.find(r => r.id === requestId);
+            if (!request) return;
+            
+            currentRequestId = requestId;
+            
+            // Mark as read
+            if (!request.read) {
+                await update(ref(database, `contact-requests/${requestId}`), { read: true });
+            }
+            
+            // Fill modal
+            document.getElementById('modalName').textContent = request.name;
+            document.getElementById('modalEmail').textContent = request.email;
+            document.getElementById('modalEmail').href = `mailto:${request.email}`;
+            document.getElementById('modalSubject').textContent = request.subject;
+            document.getElementById('modalDate').textContent = formatDate(request.timestamp);
+            document.getElementById('modalMessage').textContent = request.message;
+            
+            // Show modal
+            const modal = new bootstrap.Modal(document.getElementById('requestModal'));
+            modal.show();
+        };
+
+        // Delete request
+        window.deleteRequest = async (requestId) => {
+            if (!confirm('Möchtest du diese Anfrage wirklich löschen?')) return;
+            
+            try {
+                await remove(ref(database, `contact-requests/${requestId}`));
+                
+                // Close modal if open
+                const modal = bootstrap.Modal.getInstance(document.getElementById('requestModal'));
+                if (modal) modal.hide();
+                
+            } catch (error) {
+                console.error('Delete error:', error);
+                alert('Fehler beim Löschen der Anfrage.');
+            }
+        };
+
+        // Delete from modal
+        document.getElementById('modalDeleteBtn').addEventListener('click', () => {
+            if (currentRequestId) {
+                window.deleteRequest(currentRequestId);
+            }
+        });
+
+        // Helper functions
+        function formatDate(timestamp) {
+            const date = new Date(timestamp);
+            const now = new Date();
+            const diff = now - date;
+            
+            // Less than 1 hour
+            if (diff < 3600000) {
+                const minutes = Math.floor(diff / 60000);
+                return `vor ${minutes} Min.`;
+            }
+            
+            // Less than 24 hours
+            if (diff < 86400000) {
+                const hours = Math.floor(diff / 3600000);
+                return `vor ${hours} Std.`;
+            }
+            
+            // Same year
+            if (date.getFullYear() === now.getFullYear()) {
+                return date.toLocaleDateString('de-DE', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+            }
+            
+            return date.toLocaleDateString('de-DE', { day: '2-digit', month: 'short', year: 'numeric' });
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>

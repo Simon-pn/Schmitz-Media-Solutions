@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Häufige Fragen | Schmitz Media Creation</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .navbar {
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--primary) !important;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            color: #374151 !important;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary) !important;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            padding: 120px 0 80px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '?';
+            position: absolute;
+            font-size: 30rem;
+            font-weight: 700;
+            color: rgba(255,255,255,0.03);
+            top: -100px;
+            right: -50px;
+            font-family: 'DM Sans', sans-serif;
+        }
+        
+        .hero-title {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .section-title {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .category-nav {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 100px;
+        }
+        
+        .category-nav .nav-link {
+            color: #6b7280 !important;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .category-nav .nav-link i {
+            margin-right: 0.75rem;
+            font-size: 1.25rem;
+        }
+        
+        .category-nav .nav-link:hover {
+            background: #f3f4f6;
+            color: var(--primary) !important;
+        }
+        
+        .category-nav .nav-link.active {
+            background: var(--primary);
+            color: white !important;
+        }
+        
+        .faq-category {
+            margin-bottom: 4rem;
+            scroll-margin-top: 100px;
+        }
+        
+        .category-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .category-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin-right: 1.5rem;
+        }
+        
+        .accordion-item {
+            border: none;
+            border-radius: 12px !important;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        
+        .accordion-button {
+            font-weight: 600;
+            padding: 1.5rem;
+            background: white;
+            color: #1f2937;
+            border: none;
+        }
+        
+        .accordion-button:not(.collapsed) {
+            background: linear-gradient(135deg, var(--primary), #0ea5e9);
+            color: white;
+            box-shadow: none;
+        }
+        
+        .accordion-button:focus {
+            box-shadow: none;
+            border: none;
+        }
+        
+        .accordion-button::after {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23333'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+        }
+        
+        .accordion-button:not(.collapsed)::after {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+        }
+        
+        .accordion-body {
+            padding: 1.5rem;
+            color: #4b5563;
+            line-height: 1.8;
+        }
+        
+        .contact-card {
+            background: linear-gradient(135deg, var(--primary), #0ea5e9);
+            color: white;
+            border-radius: 16px;
+            padding: 3rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+        
+        .contact-card h3 {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            border: none;
+            padding: 0.875rem 2rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2);
+        }
+        
+        .contact-card .btn-light {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 1rem 2.5rem;
+            font-weight: 600;
+            border-radius: 12px;
+        }
+        
+        .contact-card .btn-light:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        footer {
+            background: #1f2937;
+            color: #9ca3af;
+        }
+        
+        footer a {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        footer a:hover {
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .category-nav {
+                position: relative;
+                top: 0;
+                margin-bottom: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-code-slash"></i> Schmitz Media Creation
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Start</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/über-mich/">Über Mich</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/support/">Support</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/angebote/">Preise</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/index.html#contact">Kontakt</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row justify-content-center text-center">
+                <div class="col-lg-8">
+                    <h1 class="hero-title mb-4">Häufig gestellte Fragen</h1>
+                    <p class="hero-subtitle lead">Hier findest du Antworten auf die wichtigsten Fragen rund um meine Dienstleistungen.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Content -->
+    <section class="py-5 my-5">
+        <div class="container">
+            <div class="row">
+                <!-- Category Navigation -->
+                <div class="col-lg-3">
+                    <nav class="category-nav">
+                        <h6 class="mb-3 fw-bold">Kategorien</h6>
+                        <div class="nav flex-column">
+                            <a class="nav-link active" href="#allgemein">
+                                <i class="bi bi-info-circle"></i>
+                                Allgemein
+                            </a>
+                            <a class="nav-link" href="#prozess">
+                                <i class="bi bi-gear"></i>
+                                Prozess
+                            </a>
+                            <a class="nav-link" href="#preise">
+                                <i class="bi bi-currency-euro"></i>
+                                Preise & Zahlung
+                            </a>
+                            <a class="nav-link" href="#support">
+                                <i class="bi bi-headset"></i>
+                                Support
+                            </a>
+                            <a class="nav-link" href="#technisch">
+                                <i class="bi bi-cpu"></i>
+                                Technisches
+                            </a>
+                        </div>
+                    </nav>
+                </div>
+                
+                <!-- FAQ Items -->
+                <div class="col-lg-9">
+                    <!-- Allgemein -->
+                    <div id="allgemein" class="faq-category">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="bi bi-info-circle"></i>
+                            </div>
+                            <div>
+                                <h2 class="section-title mb-0">Allgemeine Fragen</h2>
+                                <p class="text-muted mb-0">Grundlegende Informationen über meine Dienstleistungen</p>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion" id="accordionAllgemein">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                        Was genau biete ich an?
+                                    </button>
+                                </h2>
+                                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#accordionAllgemein">
+                                    <div class="accordion-body">
+                                        Ich biete professionelle Webentwicklung von der einfachen Landing Page bis zur komplexen E-Commerce-Website. Dazu gehören individuelles Design, responsives Layout, SEO-Optimierung und kontinuierlicher Support. Jedes Projekt wird auf deine spezifischen Bedürfnisse zugeschnitten.
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                        Für wen sind meine Dienstleistungen geeignet?
+                                    </button>
+                                </h2>
+                                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#accordionAllgemein">
+                                    <div class="accordion-body">
+                                        Meine Dienstleistungen richten sich an Einzelunternehmer, kleine bis mittlere Unternehmen, Vereine und alle, die eine professionelle Online-Präsenz aufbauen möchten. Egal ob du gerade startest oder deine bestehende Website modernisieren möchtest – ich finde die passende Lösung für dich.
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                        Was unterscheidet mich von anderen Webentwicklern?
+                                    </button>
+                                </h2>
+                                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#accordionAllgemein">
+                                    <div class="accordion-body">
+                                        Der größte Unterschied ist mein umfassender, kostenloser Support-Service mit fast täglichen Sicherheitsupdates und kontinuierlicher Feature-Entwicklung. Dazu kommt persönliche Betreuung, faire Preise und transparente Kommunikation. Bei mir bekommst du nicht nur eine Website, sondern einen langfristigen Partner für deinen digitalen Erfolg.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Prozess -->
+                    <div id="prozess" class="faq-category">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="bi bi-gear"></i>
+                            </div>
+                            <div>
+                                <h2 class="section-title mb-0">Projektablauf</h2>
+                                <p class="text-muted mb-0">Wie die Zusammenarbeit funktioniert</p>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion" id="accordionProzess">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                        Wie läuft ein typisches Projekt ab?
+                                    </button>
+                                </h2>
+                                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#accordionProzess">
+                                    <div class="accordion-body">
+                                        <ol class="mb-0">
+                                            <li><strong>Erstgespräch:</strong> Wir besprechen deine Anforderungen und Ziele</li>
+                                            <li><strong>Angebot:</strong> Du erhältst ein transparentes Angebot</li>
+                                            <li><strong>Konzept:</strong> Ich erstelle ein Design-Konzept zur Freigabe</li>
+                                            <li><strong>Entwicklung:</strong> Umsetzung der Website mit regelmäßigen Updates</li>
+                                            <li><strong>Testing:</strong> Ausgiebige Tests auf allen Geräten</li>
+                                            <li><strong>Launch:</strong> Deine Website geht live</li>
+                                            <li><strong>Support:</strong> Kontinuierliche Betreuung und Updates</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                        Wie lange dauert die Entwicklung einer Website?
+                                    </button>
+                                </h2>
+                                <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#accordionProzess">
+                                    <div class="accordion-body">
+                                        Eine einfache Landing Page ist in 1-2 Wochen fertig. Eine Business-Website mit mehreren Seiten benötigt 2-4 Wochen. Komplexere Projekte mit E-Commerce oder speziellen Funktionen können länger dauern. Die genaue Dauer hängt vom Umfang und deinem Feedback ab.
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
+                                        Kann ich während der Entwicklung Änderungswünsche äußern?
+                                    </button>
+                                </h2>
+                                <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#accordionProzess">
+                                    <div class="accordion-body">
+                                        Absolut! Dein Feedback ist wichtig. Während der Entwicklung zeige ich dir regelmäßig den Fortschritt und du kannst Änderungswünsche äußern. Im vereinbarten Projektumfang sind Anpassungen kostenfrei. Größere Änderungen, die den ursprünglichen Umfang überschreiten, besprechen wir transparent.
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq7">
+                                        Muss ich Inhalte selbst bereitstellen?
+                                    </button>
+                                </h2>
+                                <div id="faq7" class="accordion-collapse collapse" data-bs-parent="#accordionProzess">
+                                    <div class="accordion-body">
+                                        Idealerweise stellst du Texte und Bilder bereit, da du dein Business am besten kennst. Ich kann dich aber auch bei der Content-Erstellung unterstützen. Professionelle Texterstellung und Fotografie biete ich als zusätzliche Leistung an.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Preise -->
+                    <div id="preise" class="faq-category">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="bi bi-currency-euro"></i>
+                            </div>
+                            <div>
+                                <h2 class="section-title mb-0">Preise & Zahlung</h2>
+                                <p class="text-muted mb-0">Finanzielle Aspekte der Zusammenarbeit</p>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion" id="accordionPreise">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq8">
+                                        Wie setzen sich die Preise zusammen?
+                                    </button>
+                                </h2>
+                                <div id="faq8" class="accordion-collapse collapse" data-bs-parent="#accordionPreise">
+                                    <div class="accordion-body">
+                                        Die Preise basieren auf dem Projektumfang: Anzahl der Seiten, benötigte Funktionen, Design-Komplexität und erforderliche Integrationen. Kostenloser Support und Updates sind immer inklusive. Es gibt keine versteckten Kosten oder monatlichen Gebühren. Du zahlst einmalig für die Entwicklung.
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq9">
+                                        Wie läuft die Bezahlung ab?
+                                    </button>
+                                </h2>
+                                <div id="faq9" class="accordion-collapse collapse" data-bs-parent="#accordionPreise">
+                                    <div class="accordion-body">
+                                        Die Zahlung erfolgt in zwei Raten: 50% Anzahlung bei Projektstart und 50% bei Fertigstellung vor dem Launch. Auf Anfrage ist auch eine Ratenzahlung möglich. Ich akzeptiere Überweisungen und gängige Online-Zahlungsmethoden.
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq10">
+                                        Gibt es laufende Kosten?
+                                    </button>
+                                </h2>
+                                <div id="faq10" class="accordion-collapse collapse" data-bs-parent="#accordionPreise">
+                                    <div class="accordion-body">
+                                        Die Webentwicklung selbst ist eine Einmalzahlung ohne laufende Kosten von mir. Du benötigst nur Hosting und ggf. eine Domain (ca. 5-15€/Monat), die du selbst verwaltest. Mein Support-Service ist komplett kostenlos inklusive.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Support -->
+                    <div id="support" class="faq-category">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="bi bi-headset"></i>
+                            </div>
+                            <div>
+                                <h2 class="section-title mb-0">Support & Betreuung</h2>
+                                <p class="text-muted mb-0">Fragen zum Support-Service</p>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion" id="accordionSupport">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq11">
+                                        Was ist im kostenlosen Support enthalten?
+                                    </button>
+                                </h2>
+                                <div id="faq11" class="accordion-collapse collapse" data-bs-parent="#accordionSupport">
+                                    <div class="accordion-body">
+                                        Der Support umfasst: Fast tägliche Sicherheitsupdates, Bugfixes, technische Hilfe, kleinere Anpassungen, Performance-Monitoring, Backup-Management und Beratung zu neuen Features. Nur größere Umbauten oder neue Funktionen werden separat berechnet.
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq12">
+                                        Wann ist der Support erreichbar?
+                                    </button>
+                                </h2>
+                                <div id="faq12" class="accordion-collapse collapse" data-bs-parent="#accordionSupport">
+                                    <div class="accordion-body">
+                                        Montag bis Freitag von 16:00 bis 22:00 Uhr und am Wochenende von 13:00 bis 00:00 Uhr. An Feiertagen ist der Support geschlossen. Außerhalb dieser Zeiten kannst du jederzeit eine E-Mail schreiben, die ich zum nächstmöglichen Zeitpunkt bearbeite.
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq13">
+                                        Wie schnell bekomme ich eine Antwort?
+                                    </button>
+                                </h2>
+                                <div id="faq13" class="accordion-collapse collapse" data-bs-parent="#accordionSupport">
+                                    <div class="accordion-body">
+                                        Während der Support-Zeiten antworte ich in der Regel innerhalb von 30 Min. Bei dringenden technischen Problemen oft noch schneller. Die durchschnittliche Reaktionszeit liegt unter 30 Min.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Technisches -->
+                    <div id="technisch" class="faq-category">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="bi bi-cpu"></i>
+                            </div>
+                            <div>
+                                <h2 class="section-title mb-0">Technische Fragen</h2>
+                                <p class="text-muted mb-0">Details zur technischen Umsetzung</p>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion" id="accordionTechnisch">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq14">
+                                        Mit welchen Technologien arbeite ich?
+                                    </button>
+                                </h2>
+                                <div id="faq14" class="accordion-collapse collapse" data-bs-parent="#accordionTechnisch">
+                                    <div class="accordion-body">
+                                        Ich arbeite hauptsächlich mit HTML5, CSS3, JavaScript, Bootstrap, PHP und MySQL. Für Content Management nutze ich WordPress oder entwickle maßgeschneiderte Lösungen. Alle Websites sind responsive und auf Performance optimiert.
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq15">
+                                        Ist meine Website für mobile Geräte optimiert?
+                                    </button>
+                                </h2>
+                                <div id="faq15" class="accordion-collapse collapse" data-bs-parent="#accordionTechnisch">
+                                    <div class="accordion-body">
+                                        Ja, selbstverständlich! Alle Websites sind vollständig responsive und funktionieren perfekt auf Smartphones, Tablets und Desktop-Computern. Das ist heutzutage Standard und wird von Google für das Ranking auch vorausgesetzt.
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq16">
+                                        Kann ich die Website später selbst bearbeiten?
+                                    </button>
+                                </h2>
+                                <div id="faq16" class="accordion-collapse collapse" data-bs-parent="#accordionTechnisch">
+                                    <div class="accordion-body">
+                                        Ja, bei Business- und Premium-Paketen integriere ich ein Content Management System (CMS), mit dem du Texte, Bilder und Inhalte selbst ändern kannst. Ich zeige dir genau, wie es funktioniert. Natürlich unterstütze ich dich aber auch jederzeit gerne bei Änderungen.
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq17">
+                                        Was ist mit SEO?
+                                    </button>
+                                </h2>
+                                <div id="faq17" class="accordion-collapse collapse" data-bs-parent="#accordionTechnisch">
+                                    <div class="accordion-body">
+                                        Grundlegende SEO-Optimierung (Meta-Tags, strukturierte Daten, Performance) ist bei jedem Projekt inklusive. Für erweiterte SEO-Strategien, Keyword-Recherche und kontinuierliche Optimierung biete ich separate SEO-Pakete an. SEO ist ein fortlaufender Prozess, bei dem ich dich gerne begleite.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Card -->
+                    <div class="contact-card">
+                        <div class="display-4 mb-3">
+                            <i class="bi bi-question-circle"></i>
+                        </div>
+                        <h3>Noch Fragen?</h3>
+                        <p class="mb-4">Keine Sorge! Kontaktiere mich einfach – ich helfe dir gerne weiter und berate dich kostenlos und unverbindlich.</p>
+                        <a href="/index.html#contact" class="btn btn-light btn-lg">Jetzt Kontakt aufnehmen</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5 class="text-white mb-3">
+                        <i class="bi bi-code-slash"></i> Schmitz Media Creation
+                    </h5>
+                    <p class="mb-0">Professionelle Webentwicklung für dein digitales Business. Modern, zuverlässig und individuell.</p>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="text-white mb-3">Navigation</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html">Start</a></li>
+                        <li class="mb-2"><a href="/über-mich/">Über Mich</a></li>
+                        <li class="mb-2"><a href="/support/">Support</a></li>
+                        <li class="mb-2"><a href="/angebote/">Preise</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="text-white mb-3">Leistungen</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html#services">Webentwicklung</a></li>
+                        <li class="mb-2"><a href="index.html#services">Design</a></li>
+                        <li class="mb-2"><a href="index.html#services">SEO</a></li>
+                        <li class="mb-2"><a href="/support/">Support</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="text-white mb-3">Rechtliches</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">Impressum</a></li>
+                        <li class="mb-2"><a href="#">Datenschutz</a></li>
+                        <li class="mb-2"><a href="/faq/">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 border-secondary">
+            <div class="text-center">
+                <small>&copy; 2026 Schmitz Media Creation. Alle Rechte vorbehalten.</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Smooth scrolling for category links
+        document.querySelectorAll('.category-nav .nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                if (targetSection) {
+                    targetSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    
+                    // Update active state
+                    document.querySelectorAll('.category-nav .nav-link').forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                }
+            });
+        });
+        
+        // Update active category on scroll
+        window.addEventListener('scroll', function() {
+            const categories = document.querySelectorAll('.faq-category');
+            const navLinks = document.querySelectorAll('.category-nav .nav-link');
+            
+            let currentCategory = '';
+            
+            categories.forEach(category => {
+                const categoryTop = category.offsetTop - 150;
+                if (window.pageYOffset >= categoryTop) {
+                    currentCategory = category.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + currentCategory) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
